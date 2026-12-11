@@ -1,6 +1,6 @@
 {
-  "version": "2026.11.26.1",
-  "updatedAtUtc": "2026-11-26T05:38:28Z",
+  "version": "2026.12.11.1",
+  "updatedAtUtc": "2026-12-11T05:00:53Z",
   "retentionYears": 6,
   "scheduleUrl": "schedule.json",
   "scheduleHash": "4f53cda18c2baa0c",
@@ -14,7 +14,7 @@
     "2026": "draws_2026.json"
   },
   "yearHashes": {
-    "2020": "bafb70408da8cbc8",
+    "2020": "75be983a6cb08713",
     "2021": "72c66c2a4063ab0f",
     "2022": "ff3392f5118206ec",
     "2023": "8e8c3764cecd7ac6",
@@ -29,14 +29,6 @@
       "year": 2020,
       "denomination": 200,
       "drawNo": 84,
-      "status": "Past"
-    },
-    "d_15_40000": {
-      "url": "draws/d_15_40000.json",
-      "hash": "c67d8924f1c80f23",
-      "year": 2020,
-      "denomination": 40000,
-      "drawNo": 15,
       "status": "Past"
     },
     "d_88_200": {
