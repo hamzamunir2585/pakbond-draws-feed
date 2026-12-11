@@ -1,6 +1,6 @@
 {
-  "version": "2026.12.11.1",
-  "updatedAtUtc": "2026-12-11T05:00:53Z",
+  "version": "2026.12.11.2",
+  "updatedAtUtc": "2026-12-11T22:36:58Z",
   "retentionYears": 6,
   "scheduleUrl": "schedule.json",
   "scheduleHash": "4f53cda18c2baa0c",
@@ -20,7 +20,7 @@
     "2023": "8e8c3764cecd7ac6",
     "2024": "21490939222eab39",
     "2025": "7c266b284ff405ff",
-    "2026": "0383d677ee9c5581"
+    "2026": "b2fe75ae329e2846"
   },
   "drawFiles": {
     "d_84_200": {
@@ -750,6 +750,22 @@
       "denomination": 100,
       "drawNo": 49,
       "status": "Past"
+    },
+    "d_39_40000": {
+      "url": "draws/d_39_40000.json",
+      "hash": "4d9a715217ab72bd",
+      "year": 2026,
+      "denomination": 40000,
+      "drawNo": 39,
+      "status": "Announced"
+    },
+    "d_24_25000": {
+      "url": "draws/d_24_25000.json",
+      "hash": "a7bff7e092ca0af2",
+      "year": 2026,
+      "denomination": 25000,
+      "drawNo": 24,
+      "status": "Announced"
     },
     "d_108_1500": {
       "url": "draws/d_108_1500.json",
