@@ -1,11 +1,10 @@
 {
-  "version": "2026.12.11.2",
-  "updatedAtUtc": "2026-12-11T22:36:58Z",
+  "version": "2026.12.16.1",
+  "updatedAtUtc": "2026-12-16T08:14:22Z",
   "retentionYears": 6,
   "scheduleUrl": "schedule.json",
   "scheduleHash": "4f53cda18c2baa0c",
   "yearFiles": {
-    "2020": "draws_2020.json",
     "2021": "draws_2021.json",
     "2022": "draws_2022.json",
     "2023": "draws_2023.json",
@@ -14,23 +13,14 @@
     "2026": "draws_2026.json"
   },
   "yearHashes": {
-    "2020": "75be983a6cb08713",
     "2021": "72c66c2a4063ab0f",
     "2022": "ff3392f5118206ec",
     "2023": "8e8c3764cecd7ac6",
     "2024": "21490939222eab39",
     "2025": "7c266b284ff405ff",
-    "2026": "b2fe75ae329e2846"
+    "2026": "30b4ba6677557706"
   },
   "drawFiles": {
-    "d_84_200": {
-      "url": "draws/d_84_200.json",
-      "hash": "2d80af8326805c4d",
-      "year": 2020,
-      "denomination": 200,
-      "drawNo": 84,
-      "status": "Past"
-    },
     "d_88_200": {
       "url": "draws/d_88_200.json",
       "hash": "10975c482a320a92",
@@ -750,6 +740,14 @@
       "denomination": 100,
       "drawNo": 49,
       "status": "Past"
+    },
+    "d_108_200": {
+      "url": "draws/d_108_200.json",
+      "hash": "3614dc18e9ae8a9e",
+      "year": 2026,
+      "denomination": 200,
+      "drawNo": 108,
+      "status": "Announced"
     },
     "d_39_40000": {
       "url": "draws/d_39_40000.json",
