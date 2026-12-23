@@ -752,6 +752,9 @@ def main() -> None:
     args = parser.parse_args()
 
     now = utc_now()
+
+
+    today = now.date()
     cutoff = six_year_cutoff_date(now)
     min_year = cutoff.year
 
