@@ -57,6 +57,16 @@ KNOWN_DRAW_BASELINES = {
     40000: (38, dt.date(2026, 9, 10)),
 }
 
+# Established quarterly draw calendar: (denomination, nominal_day, months_1_based)
+QUARTERLY_SCHEDULE_SLOTS = [
+    (750, 15, (1, 4, 7, 10)),
+    (100, 15, (2, 5, 8, 11)),
+    (1500, 15, (2, 5, 8, 11)),
+    (25000, 10, (3, 6, 9, 12)),
+    (40000, 10, (3, 6, 9, 12)),
+    (200, 15, (3, 6, 9, 12)),
+]
+
 REQUEST_HEADERS = {
     "User-Agent": (
         "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
@@ -242,6 +252,79 @@ def load_schedule_entries(cutoff: dt.date) -> list[dict[str, Any]]:
         return items
     except Exception:
         return []
+
+
+def infer_quarterly_draw_no(denom: int, draw_date: dt.date) -> int | None:
+    baseline = KNOWN_DRAW_BASELINES.get(denom)
+    if not baseline:
+        return None
+    base_no, base_date = baseline
+    draw_q = draw_date.year * 4 + (draw_date.month - 1) // 3
+    base_q = base_date.year * 4 + (base_date.month - 1) // 3
+    inferred = base_no + (draw_q - base_q)
+    return inferred if 1 <= inferred <= 999 else None
+
+
+def generate_upcoming_schedule_entries(
+    years: list[int],
+    existing_items: list[dict[str, Any]],
+    published_pairs: set[tuple[int, int]],
+    today: dt.date,
+) -> list[dict[str, Any]]:
+    merged = list(existing_items)
+    seen_pairs = set(published_pairs)
+    seen_denom_ym: set[tuple[int, int, int]] = set()
+    for item in existing_items:
+        try:
+            d = int(item.get("denomination", 0))
+            n = int(item.get("drawNo", 0))
+            seen_pairs.add((d, n))
+            parsed_d = parse_iso_or_display_date(str(item.get("date", "")))
+            if parsed_d is not None:
+                seen_denom_ym.add((d, parsed_d.year, parsed_d.month))
+        except Exception:
+            continue
+
+    for year in sorted(set(years)):
+        for denom, nominal_day, months in QUARTERLY_SCHEDULE_SLOTS:
+            for month in months:
+                d_date = dt.date(year, month, nominal_day)
+                # Shift Saturday/Sunday dates to the following Monday
+                if d_date.weekday() == 5:
+                    d_date += dt.timedelta(days=2)
+                elif d_date.weekday() == 6:
+                    d_date += dt.timedelta(days=1)
+                if d_date < today:
+                    continue
+                draw_no = infer_quarterly_draw_no(denom, d_date)
+                if not draw_no:
+                    continue
+                if (denom, draw_no) in seen_pairs or (denom, year, month) in seen_denom_ym:
+                    continue
+                seen_pairs.add((denom, draw_no))
+                seen_denom_ym.add((denom, year, month))
+                merged.append(
+                    {
+                        "id": f"d_{draw_no}_{denom}",
+                        "drawNo": draw_no,
+                        "denomination": denom,
+                        "date": d_date.isoformat(),
+                        "city": "TBD",
+                        "status": "Upcoming",
+                        "first": [],
+                        "second": [],
+                        "third": [],
+                    }
+                )
+
+    merged.sort(
+        key=lambda x: (
+            str(x.get("date", "")),
+            int(x.get("denomination", 0)),
+            int(x.get("drawNo", 0)),
+        )
+    )
+    return merged
 
 
 def load_url_state() -> dict[str, str]:
@@ -811,33 +894,39 @@ def main() -> None:
         if draw_file.name not in active_draw_filenames:
             draw_file.unlink(missing_ok=True)
 
-    schedule_hash = ""
-    if not SCHEDULE_PATH.exists():
-        default_sched = {
-            "updatedAtUtc": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
-            "schedule": [],
-        }
-        SCHEDULE_PATH.write_text(json.dumps(default_sched, indent=2) + "\n", encoding="utf-8")
-        schedule_hash = sha256_short([])
-    else:
+    published_pairs: set[tuple[int, int]] = set()
+    for yr_map in shards.values():
+        published_pairs.update(yr_map.keys())
+
+    existing_schedule_items: list[dict[str, Any]] = []
+    old_sched_raw: list[dict[str, Any]] = []
+    if SCHEDULE_PATH.exists():
         try:
             sched_obj = json.loads(SCHEDULE_PATH.read_text(encoding="utf-8-sig"))
-            upcoming_items = []
-            for item in sched_obj.get("schedule", []):
+            old_sched_raw = list(sched_obj.get("schedule", []))
+            for item in old_sched_raw:
                 denom = int(item.get("denomination", 0))
                 draw_no = int(item.get("drawNo", 0))
                 d_date = parse_iso_or_display_date(str(item.get("date", "")))
-                already_published = any((denom, draw_no) in yr_map for yr_map in shards.values())
-                if not already_published and (d_date is None or d_date >= cutoff):
-                    upcoming_items.append(item)
-            schedule_hash = sha256_short(upcoming_items)
-            old_sched_hash = sha256_short(sched_obj.get("schedule", []))
-            if old_sched_hash != schedule_hash:
-                sched_obj["updatedAtUtc"] = now.strftime("%Y-%m-%dT%H:%M:%SZ")
-                sched_obj["schedule"] = upcoming_items
-                SCHEDULE_PATH.write_text(json.dumps(sched_obj, indent=2) + "\n", encoding="utf-8")
+                if (denom, draw_no) not in published_pairs and (d_date is None or d_date >= cutoff):
+                    existing_schedule_items.append(item)
         except Exception:
-            pass
+            existing_schedule_items = []
+
+    upcoming_items = generate_upcoming_schedule_entries(
+        years=[today.year, today.year + 1],
+        existing_items=existing_schedule_items,
+        published_pairs=published_pairs,
+        today=today,
+    )
+    schedule_hash = sha256_short(upcoming_items)
+    old_sched_hash = sha256_short(old_sched_raw)
+    if not SCHEDULE_PATH.exists() or old_sched_hash != schedule_hash:
+        out_sched = {
+            "updatedAtUtc": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "schedule": upcoming_items,
+        }
+        SCHEDULE_PATH.write_text(json.dumps(out_sched, indent=2) + "\n", encoding="utf-8")
 
     STATE_PATH.write_text(
         json.dumps({"completedUrls": dict(sorted(completed_url_map.items()))}, indent=2) + "\n",
