@@ -1,4 +1,269 @@
 {
-  "updatedAtUtc": "2026-11-25T00:00:00Z",
-  "schedule": []
+  "updatedAtUtc": "2026-12-23T10:39:34Z",
+  "schedule": [
+    {
+      "id": "d_109_750",
+      "drawNo": 109,
+      "denomination": 750,
+      "date": "2027-01-15",
+      "city": "TBD",
+      "status": "Upcoming",
+      "first": [],
+      "second": [],
+      "third": []
+    },
+    {
+      "id": "d_57_100",
+      "drawNo": 57,
+      "denomination": 100,
+      "date": "2027-02-15",
+      "city": "TBD",
+      "status": "Upcoming",
+      "first": [],
+      "second": [],
+      "third": []
+    },
+    {
+      "id": "d_109_1500",
+      "drawNo": 109,
+      "denomination": 1500,
+      "date": "2027-02-15",
+      "city": "TBD",
+      "status": "Upcoming",
+      "first": [],
+      "second": [],
+      "third": []
+    },
+    {
+      "id": "d_25_25000",
+      "drawNo": 25,
+      "denomination": 25000,
+      "date": "2027-03-10",
+      "city": "TBD",
+      "status": "Upcoming",
+      "first": [],
+      "second": [],
+      "third": []
+    },
+    {
+      "id": "d_40_40000",
+      "drawNo": 40,
+      "denomination": 40000,
+      "date": "2027-03-10",
+      "city": "TBD",
+      "status": "Upcoming",
+      "first": [],
+      "second": [],
+      "third": []
+    },
+    {
+      "id": "d_109_200",
+      "drawNo": 109,
+      "denomination": 200,
+      "date": "2027-03-15",
+      "city": "TBD",
+      "status": "Upcoming",
+      "first": [],
+      "second": [],
+      "third": []
+    },
+    {
+      "id": "d_110_750",
+      "drawNo": 110,
+      "denomination": 750,
+      "date": "2027-04-15",
+      "city": "TBD",
+      "status": "Upcoming",
+      "first": [],
+      "second": [],
+      "third": []
+    },
+    {
+      "id": "d_58_100",
+      "drawNo": 58,
+      "denomination": 100,
+      "date": "2027-05-17",
+      "city": "TBD",
+      "status": "Upcoming",
+      "first": [],
+      "second": [],
+      "third": []
+    },
+    {
+      "id": "d_110_1500",
+      "drawNo": 110,
+      "denomination": 1500,
+      "date": "2027-05-17",
+      "city": "TBD",
+      "status": "Upcoming",
+      "first": [],
+      "second": [],
+      "third": []
+    },
+    {
+      "id": "d_26_25000",
+      "drawNo": 26,
+      "denomination": 25000,
+      "date": "2027-06-10",
+      "city": "TBD",
+      "status": "Upcoming",
+      "first": [],
+      "second": [],
+      "third": []
+    },
+    {
+      "id": "d_41_40000",
+      "drawNo": 41,
+      "denomination": 40000,
+      "date": "2027-06-10",
+      "city": "TBD",
+      "status": "Upcoming",
+      "first": [],
+      "second": [],
+      "third": []
+    },
+    {
+      "id": "d_110_200",
+      "drawNo": 110,
+      "denomination": 200,
+      "date": "2027-06-15",
+      "city": "TBD",
+      "status": "Upcoming",
+      "first": [],
+      "second": [],
+      "third": []
+    },
+    {
+      "id": "d_111_750",
+      "drawNo": 111,
+      "denomination": 750,
+      "date": "2027-07-15",
+      "city": "TBD",
+      "status": "Upcoming",
+      "first": [],
+      "second": [],
+      "third": []
+    },
+    {
+      "id": "d_59_100",
+      "drawNo": 59,
+      "denomination": 100,
+      "date": "2027-08-16",
+      "city": "TBD",
+      "status": "Upcoming",
+      "first": [],
+      "second": [],
+      "third": []
+    },
+    {
+      "id": "d_111_1500",
+      "drawNo": 111,
+      "denomination": 1500,
+      "date": "2027-08-16",
+      "city": "TBD",
+      "status": "Upcoming",
+      "first": [],
+      "second": [],
+      "third": []
+    },
+    {
+      "id": "d_27_25000",
+      "drawNo": 27,
+      "denomination": 25000,
+      "date": "2027-09-10",
+      "city": "TBD",
+      "status": "Upcoming",
+      "first": [],
+      "second": [],
+      "third": []
+    },
+    {
+      "id": "d_42_40000",
+      "drawNo": 42,
+      "denomination": 40000,
+      "date": "2027-09-10",
+      "city": "TBD",
+      "status": "Upcoming",
+      "first": [],
+      "second": [],
+      "third": []
+    },
+    {
+      "id": "d_111_200",
+      "drawNo": 111,
+      "denomination": 200,
+      "date": "2027-09-15",
+      "city": "TBD",
+      "status": "Upcoming",
+      "first": [],
+      "second": [],
+      "third": []
+    },
+    {
+      "id": "d_112_750",
+      "drawNo": 112,
+      "denomination": 750,
+      "date": "2027-10-15",
+      "city": "TBD",
+      "status": "Upcoming",
+      "first": [],
+      "second": [],
+      "third": []
+    },
+    {
+      "id": "d_60_100",
+      "drawNo": 60,
+      "denomination": 100,
+      "date": "2027-11-15",
+      "city": "TBD",
+      "status": "Upcoming",
+      "first": [],
+      "second": [],
+      "third": []
+    },
+    {
+      "id": "d_112_1500",
+      "drawNo": 112,
+      "denomination": 1500,
+      "date": "2027-11-15",
+      "city": "TBD",
+      "status": "Upcoming",
+      "first": [],
+      "second": [],
+      "third": []
+    },
+    {
+      "id": "d_28_25000",
+      "drawNo": 28,
+      "denomination": 25000,
+      "date": "2027-12-10",
+      "city": "TBD",
+      "status": "Upcoming",
+      "first": [],
+      "second": [],
+      "third": []
+    },
+    {
+      "id": "d_43_40000",
+      "drawNo": 43,
+      "denomination": 40000,
+      "date": "2027-12-10",
+      "city": "TBD",
+      "status": "Upcoming",
+      "first": [],
+      "second": [],
+      "third": []
+    },
+    {
+      "id": "d_112_200",
+      "drawNo": 112,
+      "denomination": 200,
+      "date": "2027-12-15",
+      "city": "TBD",
+      "status": "Upcoming",
+      "first": [],
+      "second": [],
+      "third": []
+    }
+  ]
 }

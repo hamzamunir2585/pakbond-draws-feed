@@ -1,9 +1,9 @@
 {
-  "version": "2026.12.16.1",
-  "updatedAtUtc": "2026-12-16T08:14:22Z",
+  "version": "2026.12.23.1",
+  "updatedAtUtc": "2026-12-23T10:39:34Z",
   "retentionYears": 6,
   "scheduleUrl": "schedule.json",
-  "scheduleHash": "4f53cda18c2baa0c",
+  "scheduleHash": "d8c5cff8994466db",
   "yearFiles": {
     "2021": "draws_2021.json",
     "2022": "draws_2022.json",
