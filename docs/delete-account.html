@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Delete Account &amp; Data — Pak Bond Tracker</title>
+  <meta name="description" content="How to permanently delete your Pak Bond Tracker local account data, hidden Google Drive AppData backup, and revoke Google Sign-In access." />
+  <style>
+    :root {
+      --bg: #f4f7f6;
+      --card: #ffffff;
+      --border: #d9e4e0;
+      --text: #0f172a;
+      --muted: #475569;
+      --emerald: #059669;
+      --emerald-dark: #047857;
+      --rose-soft: #fff1f2;
+      --rose-border: #fecdd3;
+      --rose-text: #be123c;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1220;
+        --card: #111c2d;
+        --border: #233349;
+        --text: #f8fafc;
+        --muted: #cbd5e1;
+        --emerald: #10b981;
+        --emerald-dark: #34d399;
+        --rose-soft: rgba(244, 63, 94, 0.14);
+        --rose-border: rgba(244, 63, 94, 0.38);
+        --rose-text: #fda4af;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    header {
+      background: linear-gradient(135deg, #047857 0%, #059669 60%, #0f172a 100%);
+      color: #ffffff;
+      padding: 40px 16px 36px;
+    }
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+      font-size: 13px;
+    }
+    .nav a {
+      color: #d1fae5;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .nav a:hover { text-decoration: underline; }
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 30px;
+      line-height: 1.2;
+    }
+    .meta {
+      font-size: 14px;
+      color: #d1fae5;
+      margin: 0;
+    }
+    main {
+      padding: 24px 16px 48px;
+    }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 16px;
+    }
+    section.notice {
+      background: var(--rose-soft);
+      border-color: var(--rose-border);
+    }
+    section.notice h2 {
+      color: var(--rose-text);
+    }
+    h2 {
+      margin: 0 0 10px;
+      font-size: 18px;
+      color: var(--emerald-dark);
+    }
+    p {
+      margin: 0 0 10px;
+      font-size: 15px;
+    }
+    ol, ul {
+      margin: 8px 0 0;
+      padding-left: 22px;
+    }
+    li {
+      margin-bottom: 8px;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+    strong { color: var(--text); }
+    a { color: var(--emerald-dark); }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9em;
+      background: rgba(15, 23, 42, 0.07);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+    @media (prefers-color-scheme: dark) {
+      code { background: rgba(255, 255, 255, 0.1); }
+    }
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav class="nav" aria-label="Breadcrumb">
+        <a href="./index.html">&larr; Legal Center</a>
+        <span>|</span>
+        <a href="./privacy-policy.html">Privacy Policy</a>
+      </nav>
+      <h1>Delete Account &amp; Data — Pak Bond Tracker</h1>
+      <p class="meta">
+        Application ID: <code>com.aistudio.pakbondtracker.kxmqpw</code> &nbsp;&bull;&nbsp;
+        Updated: December 27, 2026
+      </p>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <section class="notice">
+        <h2>Important: Zero Developer Servers</h2>
+        <p>
+          <strong>Pak Bond Tracker does not store your account or prize bond data on any developer server.</strong>
+          All data lives strictly on your Android device and (only if you enabled cloud backup) inside your own private Google Drive hidden AppData folder (<code>appDataFolder</code>).
+          You can delete everything instantly yourself without waiting for support approval.
+        </p>
+      </section>
+
+      <section>
+        <h2>Option 1: Delete Directly Inside the App (Recommended)</h2>
+        <ol>
+          <li>Open <strong>Pak Bond Tracker</strong> on your device.</li>
+          <li>Go to the <strong>Settings</strong> tab and tap <strong>Profile &amp; Account</strong>.</li>
+          <li>Scroll to the <strong>Delete Account Data</strong> section and tap <strong>Delete Account Data</strong>.</li>
+          <li>If you are signed in with Google and want to erase your cloud backup too, check <strong>Also delete hidden Google Drive backup</strong> (requires an active Google Drive connection on the device).</li>
+          <li>Tap <strong>Delete Permanently</strong> to erase all local data for that account immediately.</li>
+        </ol>
+        <p style="margin-top:12px;"><strong>What gets deleted immediately:</strong></p>
+        <ul>
+          <li>All vaults, prize bond serial numbers, notes, purchase prices, ownership shares, and Trash Bin records for the active account.</li>
+          <li>All custom draws created by the account.</li>
+          <li>All profile fields (name, username, phone number, city, bio), notification preferences, App Lock credentials/hashes, and screenshot-protection settings.</li>
+          <li>Your hidden Google Drive backup file (<code>pak_bond_backup_v1.json</code>) if selected and authorized.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Option 2: If You Already Uninstalled the App</h2>
+        <p>Uninstalling Pak Bond Tracker automatically deletes all local device data. If you previously enabled Google Drive backup and want to remove the hidden backup and revoke app access:</p>
+        <ol>
+          <li><strong>Revoke Google Sign-In &amp; Drive Access:</strong> Visit <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">Google Account Permissions</a>, select <strong>Pak Bond Tracker</strong>, and tap <strong>Delete all connections / Remove access</strong>.</li>
+          <li><strong>Delete Hidden AppData Backup in Google Drive (Desktop Browser):</strong> Open <a href="https://drive.google.com/drive/settings" target="_blank" rel="noopener noreferrer">Google Drive Settings</a> &rarr; <strong>Manage apps</strong> &rarr; locate <strong>Pak Bond Tracker</strong> &rarr; click <strong>Options</strong> &rarr; <strong>Delete hidden app data</strong>.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>Option 3: Clear Local Storage via Android Settings</h2>
+        <ol>
+          <li>Open your phone's <strong>Settings &rarr; Apps &rarr; Pak Bond Tracker &rarr; Storage &amp; cache</strong>.</li>
+          <li>Tap <strong>Clear storage / Clear data</strong> to wipe all accounts and cached draw databases from your device.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>Need Assistance?</h2>
+        <p>
+          If you have any questions about data deletion, privacy, or your Google Drive AppData backup, email our developer support:
+          <a href="mailto:hamza.munir2585@gmail.com?subject=Pak%20Bond%20Tracker%20%E2%80%94%20Account%20%26%20Data%20Deletion%20Help">hamza.munir2585@gmail.com</a>
+        </p>
+        <p style="font-size:13.5px; color: var(--muted);">
+          Note: Because we have no backend database or access to your personal Google Drive AppData folder, we cannot remotely read or delete files stored on your device or inside your Google account — deletion happens directly under your control using the steps above.
+        </p>
+      </section>
+
+      <footer>
+        &copy; 2026 Pak Bond Tracker &nbsp;&bull;&nbsp;
+        <a href="./index.html">Legal Center</a> &nbsp;&bull;&nbsp;
+        <a href="./privacy-policy.html">Privacy Policy</a>
+      </footer>
+    </div>
+  </main>
+</body>
+</html>
