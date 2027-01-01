@@ -1,6 +1,6 @@
 {
   "year": 2026,
-  "updatedAtUtc": "2026-12-16T08:14:22Z",
+  "updatedAtUtc": "2027-01-01T04:29:25Z",
   "draws": [
     {
       "id": "d_108_200",
@@ -3821,7 +3821,7 @@
       "denomination": 1500,
       "date": "2026-11-16",
       "city": "Hyderabad",
-      "status": "Announced",
+      "status": "Past",
       "first": [
         "290479"
       ],
@@ -5535,7 +5535,7 @@
       "denomination": 100,
       "date": "2026-11-16",
       "city": "Faisalabad",
-      "status": "Announced",
+      "status": "Past",
       "first": [
         "466105"
       ],
